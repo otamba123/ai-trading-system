@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading System — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AI Trading System <span class="badge-demo" id="source-note">chargement…</span></div>
+  <div class="topbar-right">
+    <span id="kill-switch-indicator" class="kill-switch-pill">Kill Switch: —</span>
+    <button id="reset-btn">Réinitialiser la démo</button>
+  </div>
+</header>
+
+<main class="grid">
+
+  <section class="card card-market">
+    <h2>Marché</h2>
+    <div class="market-header">
+      <div>
+        <div class="symbol" id="symbol">—</div>
+        <div class="price" id="price">—</div>
+      </div>
+      <div class="timeframe" id="timeframe">—</div>
+    </div>
+    <canvas id="price-chart" height="90"></canvas>
+  </section>
+
+  <section class="card card-signal">
+    <h2>Signal</h2>
+    <div class="signal-badge" id="signal-badge">—</div>
+    <div class="proba-bars">
+      <div class="proba-row"><span>Hausse</span><div class="bar"><div class="fill fill-up" id="proba-hausse-bar"></div></div><span id="proba-hausse-val">—</span></div>
+      <div class="proba-row"><span>Neutre</span><div class="bar"><div class="fill fill-neutral" id="proba-neutre-bar"></div></div><span id="proba-neutre-val">—</span></div>
+      <div class="proba-row"><span>Baisse</span><div class="bar"><div class="fill fill-down" id="proba-baisse-bar"></div></div><span id="proba-baisse-val">—</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric"><span class="metric-label">Incertitude</span><span class="metric-value" id="uncertainty">—</span></div>
+      <div class="metric"><span class="metric-label">Accord modèles</span><span class="metric-value" id="agreement">—</span></div>
+      <div class="metric"><span class="metric-label">Qualité données</span><span class="metric-value" id="data-quality">—</span></div>
+    </div>
+  </section>
+
+  <section class="card card-regime">
+    <h2>Régime de marché</h2>
+    <div class="regime-badge" id="regime-badge">—</div>
+    <h3>Drift</h3>
+    <div class="drift-badge" id="drift-badge">—</div>
+  </section>
+
+  <section class="card card-critic">
+    <h2>Critic Engine</h2>
+    <div class="verdict-badge" id="critic-verdict">—</div>
+    <ul class="reason-list" id="critic-reasons"></ul>
+  </section>
+
+  <section class="card card-risk">
+    <h2>Risk Engine</h2>
+    <div class="verdict-badge" id="risk-verdict">—</div>
+    <div class="metric"><span class="metric-label">Niveau de risque</span><span class="metric-value" id="risk-level">—</span></div>
+    <ul class="reason-list" id="risk-reasons"></ul>
+  </section>
+
+  <section class="card card-entryexit">
+    <h2>Entrée / Sortie</h2>
+    <div class="metric"><span class="metric-label">Entrée</span><span class="metric-value" id="entry-status">—</span></div>
+    <div class="metric"><span class="metric-label">Sortie</span><span class="metric-value" id="exit-recommendation">—</span></div>
+  </section>
+
+  <section class="card card-explain">
+    <h2>Explicabilité</h2>
+    <ul class="reason-list" id="explanation-list"></ul>
+  </section>
+
+  <section class="card card-models">
+    <h2>Votes des modèles</h2>
+    <table class="model-votes-table" id="model-votes-table">
+      <thead><tr><th>Modèle</th><th>Rôle</th><th>Prédiction</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card card-paper">
+    <h2>Paper Trading</h2>
+    <div class="metrics-row">
+      <div class="metric"><span class="metric-label">PnL</span><span class="metric-value" id="pnl">—</span></div>
+      <div class="metric"><span class="metric-label">Drawdown</span><span class="metric-value" id="drawdown">—</span></div>
+      <div class="metric"><span class="metric-label">Trades fermés</span><span class="metric-value" id="n-trades">—</span></div>
+      <div class="metric"><span class="metric-label">Win rate</span><span class="metric-value" id="win-rate">—</span></div>
+    </div>
+    <canvas id="equity-chart" height="80"></canvas>
+  </section>
+
+  <section class="card card-champion">
+    <h2>Champion / Challenger</h2>
+    <div class="metric"><span class="metric-label">Champion (version)</span><span class="metric-value" id="champion-version">—</span></div>
+    <div class="metric"><span class="metric-label">Accuracy champion</span><span class="metric-value" id="champion-accuracy">—</span></div>
+    <div class="metric"><span class="metric-label">Challenger actif</span><span class="metric-value" id="challenger-active">—</span></div>
+  </section>
+
+  <section class="card card-alerts">
+    <h2>Alertes</h2>
+    <ul class="reason-list" id="alerts-list"><li class="empty">Aucune alerte</li></ul>
+  </section>
+
+  <section class="card card-history">
+    <h2>Historique des décisions</h2>
+    <table class="history-table" id="history-table">
+      <thead><tr><th>Heure</th><th>Signal</th><th>Classe</th><th>Régime</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
